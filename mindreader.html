@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Mind Reader</title>
+<style>*{box-sizing:border-box;margin:0}body{min-height:100vh;background:radial-gradient(circle at 50% 30%,#2b1458,#0b0618 70%);color:#fff;font-family:system-ui,sans-serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;overflow:hidden}
+a.b{position:fixed;top:8px;left:8px;background:#0008;color:#fff;padding:6px 12px;border-radius:10px;text-decoration:none;z-index:5}h1{font-size:1.5rem}p{opacity:.8;max-width:340px;line-height:1.7}
+.brain{font-size:6rem;filter:drop-shadow(0 0 22px #b388ff)}.pulse{animation:pl 1s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.18);filter:drop-shadow(0 0 40px #ff80ab)}}
+.row{display:flex;gap:8px;align-items:center}input{font:700 2rem system-ui;width:min(70vw,260px);text-align:center;padding:12px;border-radius:14px;border:2px solid #b388ff;background:#ffffff14;color:#fff;letter-spacing:4px}
+button{font:800 1rem system-ui;padding:13px 28px;border:0;border-radius:14px;background:linear-gradient(135deg,#b388ff,#ff80ab);color:#fff}button.s{padding:12px 14px;background:#ffffff22}
+#bar{width:min(80vw,300px);height:10px;border-radius:5px;background:#ffffff22;overflow:hidden}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b388ff,#ff80ab)}
+#big{font-size:4.6rem;font-weight:900;color:#ffd740;text-shadow:0 0 30px #ffab00;animation:pop .6s}@keyframes pop{from{transform:scale(.2);opacity:0}}
+.hide{display:none!important}#log{min-height:48px;font-size:1.05rem;color:#d1c4e9}
+</style></head><body>
+<a class="b" href="index.html">←</a>
+<div id="s1"><div class="brain">🧠</div><h1 id="t1"></h1><p id="p1"></p><div class="row" style="justify-content:center;margin:12px 0"><input id="n" type="password" inputmode="numeric" maxlength="12" autocomplete="off"><button class="s" id="eye">👁</button></div><button id="go"></button></div>
+<div id="s2" class="hide"><div class="brain pulse">🧠</div><h1 id="t2"></h1><div id="bar"><i></i></div><p id="log"></p></div>
+<div id="s3" class="hide"><div style="font-size:3rem">✨🧠✨</div><p id="p3"></p><div id="big"></div><br><button id="again"></button></div>
+<script>
+const lg=localStorage.getItem('sl-lang')==='en'?'en':'fa',t=(e,f)=>lg==='en'?e:f,$=i=>document.getElementById(i);
+const nf=s=>lg==='en'?s:s.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+$('t1').textContent=t('Mind Reader','ذهن‌خوان');$('p1').textContent=t('Think of any number and type it here (hidden). I will read your mind and tell you what it is.','یک عدد دلخواه را اینجا بنویس (مخفی می‌ماند). من ذهنت را می‌خوانم و می‌گویم چه عددی است.');
+$('n').placeholder='• • •';$('go').textContent=t('Read my mind 🔮','ذهنم را بخوان 🔮');$('t2').textContent=t('Mind reading…','در حال ذهن‌خوانی…');$('again').textContent=t('Again','دوباره');
+let shown=false;$('eye').onclick=()=>{shown=!shown;$('n').type=shown?'text':'password'};
+$('n').oninput=()=>{$('n').value=$('n').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d]/g,'')};
+function hum(dur){try{const a=new(window.AudioContext||webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(90,a.currentTime);o.frequency.exponentialRampToValueAtTime(420,a.currentTime+dur);g.gain.setValueAtTime(.0001,a.currentTime);g.gain.linearRampToValueAtTime(.12,a.currentTime+dur*.8);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+dur+.3);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+dur+.4)}catch(e){}}
+function ding(){try{const a=new(window.AudioContext||webkitAudioContext)();[784,988,1319].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,a.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.12+.7);o.connect(g);g.connect(a.destination);o.start(a.currentTime+i*.12);o.stop(a.currentTime+i*.12+.8)})}catch(e){}}
+$('go').onclick=()=>{const v=$('n').value.replace(/^0+(?=\d)/,'');if(!v){$('n').focus();return}
+ $('s1').classList.add('hide');$('s2').classList.remove('hide');const dur=4500+Math.random()*2000;hum(dur/1000);
+ const steps=[t('Connecting to your brain waves…','اتصال به امواج مغزی تو…'),t('Number detected… ','عدد شناسایی شد…'),t('It has '+v.length+' digit'+(v.length>1?'s':'')+'…','این عدد '+nf(String(v.length))+' رقم دارد…'),t('Decoding the digits…','در حال رمزگشایی ارقام…')];
+ const t0=Date.now();const iv=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/dur);$('bar').firstElementChild.style.width=p*100+'%';$('log').textContent=steps[Math.min(steps.length-1,Math.floor(p*steps.length))];
+  if(p>=1){clearInterval(iv);$('s2').classList.add('hide');$('s3').classList.remove('hide');$('p3').textContent=t('The number in your mind is…','عددی که در ذهن داری…');$('big').textContent=lg==='fa'?nf(v):v;ding();try{navigator.vibrate&&navigator.vibrate([80,40,160])}catch(e){}}},60)};
+$('again').onclick=()=>{$('n').value='';$('s3').classList.add('hide');$('s1').classList.remove('hide');$('bar').firstElementChild.style.width='0';$('n').focus()};
+$('n').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+</script></body></html>
